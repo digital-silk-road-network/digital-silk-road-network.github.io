@@ -52,17 +52,28 @@
   text-decoration-color:var(--brand-accent);
 }
 
-/* Bilingual network logo and navigation */
+/* Website banner and the compact bilingual logo share the same home link. */
 .site-header{border-bottom:0}
-.site-header .masthead{background:#f6f5f3;color:#12455a;padding:clamp(10px,1vw,16px) 0 16px}
-.site-header .brand{position:relative;display:block;width:min(100%,550px);margin:auto;text-align:center}
-.site-header .brand:hover{color:inherit}
+.site-header .masthead{background:#f6f5f3;color:#12455a}
+.site-header .brand{position:relative;display:block;width:min(100%,1512px);margin:auto;color:inherit;text-align:center}
 .site-header .brand:focus-visible{outline:3px solid #126c65;outline-offset:-3px}
-/* Keep the complete lockup in view while fitting its original 16:9 canvas to the header. */
-.site-header .brand-logo{width:100%;height:auto;aspect-ratio:2720/712;object-fit:cover;object-position:50% 51.8%;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.site-header .brand picture,.site-header .brand-logo{display:block;width:100%}
+.site-header .brand-logo{height:auto;aspect-ratio:4.45;object-fit:cover;object-position:center 61%}
 .site-header .brand-names{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.site-header .brand-sub{display:flex;align-items:center;justify-content:center;gap:1.1em;color:#214d60;font:600 clamp(.62rem,2.64vw,.73rem)/1.5 system-ui,sans-serif;letter-spacing:.19em;margin:5px 0 0;padding-left:.19em}
-.site-header .brand-sub::before,.site-header .brand-sub::after{content:"";width:min(9vw,58px);height:1px;background:#c59a48}
+.site-header .brand-sub{display:flex;align-items:center;justify-content:center;gap:1em;color:#214d60;font:600 clamp(.65rem,1.03vw,.95rem)/1.45 system-ui,sans-serif;letter-spacing:.18em;margin:0}
+.site-header .brand-sub::before,.site-header .brand-sub::after{content:"";flex:1;height:1px;background:#c59a48}
+@media(min-width:761px){
+  .site-header .brand-sub{position:absolute;left:20.25%;width:36.1%;top:76%}
+}
+@media(min-width:1513px){
+  .site-header .brand-logo{mask-image:linear-gradient(to right,transparent,#000 4%,#000 92%,transparent)}
+}
+@media(max-width:760px){
+  .site-header .brand{width:min(100%,550px);padding:10px 0 12px}
+  .site-header .brand-logo{aspect-ratio:2720/712;object-position:center 51.8%}
+  .site-header .brand-sub{font-size:clamp(.6rem,2.6vw,.74rem);letter-spacing:.14em;gap:.9em;width:86%;margin:3px auto 0}
+  .site-header .masthead::after{content:"";display:block;aspect-ratio:1514/46;background:url('/dsr-silk-border.webp') center bottom / 100% 100% no-repeat}
+}
 .site-header .header-inner{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0}
 .site-header .nav{justify-content:center;gap:clamp(28px,3.2vw,54px);width:100%;border:0;padding:0}
 .site-header .nav a{color:#fff;font-size:1.08rem;padding:12px 2px 10px;border-bottom:3px solid transparent}
@@ -71,8 +82,6 @@
 .site-header .nav a:focus-visible,.site-header button:focus-visible{outline-offset:-2px}
 .site-header .menu-button{display:none;color:#fff;border:0;min-height:46px;padding:8px 18px}
 @media(max-width:760px){
-  .site-header .masthead{padding:10px 0 12px}
-  .site-header .brand-sub{letter-spacing:.14em;gap:.9em;margin-top:3px}
   .js .site-header .menu-button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1rem}
   .site-header .menu-button::before{content:"";width:16px;height:2px;background:currentColor;box-shadow:0 5px currentColor,0 -5px currentColor}
   .site-header .menu-button[aria-expanded=true]::before{box-shadow:none}
@@ -81,8 +90,9 @@
   .site-header .nav a{min-height:44px;display:inline-flex;align-items:center;padding:7px 0 4px;font-size:1rem}
 }
 @media print{
-  .site-header .brand{width:330px}
-  .site-header .brand-sub{font-size:8pt}
+  .site-header .brand{max-width:100%}
+  .site-header .brand-sub{font-size:7pt}
+  .site-header .masthead::after{display:none}
   .site-header .menu-button,.site-header .nav,.js .site-header .nav.is-open,.js .site-header .menu-button{display:none}
 }
 
