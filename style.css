@@ -52,37 +52,38 @@
   text-decoration-color:var(--brand-accent);
 }
 
-/* Larger network name on a distinct teal masthead, revised 15 October 2026. */
+/* Bilingual network logo and navigation */
 .site-header{border-bottom:0}
-.site-header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;padding-block:30px 16px}
-.site-header .brand{grid-column:1/-1;justify-self:start;gap:22px;max-width:100%;color:#fff}
-.site-header .brand:hover{color:#fff}
-.site-header .brand-mark{width:64px;height:64px;border-color:#a8c7cc;color:#fff;font-size:2.5rem}
-.site-header .brand-title{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-.site-header .brand-chinese{font-size:1.05rem;margin-top:11px}
-.site-header .brand-sub{color:#d3e2e6;font-size:.8rem;letter-spacing:.12em;margin-top:8px}
-.site-header .nav{grid-column:1/-1;justify-content:flex-start;gap:32px;width:100%;border-top:1px solid var(--brand-rule);padding-top:13px}
-.site-header .nav a{color:#fff;font-size:1.08rem;padding-block:5px}
-.site-header .nav a:hover,.site-header .nav a[aria-current=page]{color:#fff;border-bottom-color:var(--brand-accent)}
+.site-header .masthead{background:#f6f5f3;color:#12455a;padding:clamp(10px,1vw,16px) 0 16px}
+.site-header .brand{position:relative;display:block;width:min(100%,550px);margin:auto;text-align:center}
+.site-header .brand:hover{color:inherit}
+.site-header .brand:focus-visible{outline:3px solid #126c65;outline-offset:-3px}
+/* Keep the complete lockup in view while fitting its original 16:9 canvas to the header. */
+.site-header .brand-logo{width:100%;height:auto;aspect-ratio:2720/712;object-fit:cover;object-position:50% 51.8%;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.site-header .brand-names{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.site-header .brand-sub{display:flex;align-items:center;justify-content:center;gap:1.1em;color:#214d60;font:600 clamp(.62rem,2.64vw,.73rem)/1.5 system-ui,sans-serif;letter-spacing:.19em;margin:5px 0 0;padding-left:.19em}
+.site-header .brand-sub::before,.site-header .brand-sub::after{content:"";width:min(9vw,58px);height:1px;background:#c59a48}
+.site-header .header-inner{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0}
+.site-header .nav{justify-content:center;gap:clamp(28px,3.2vw,54px);width:100%;border:0;padding:0}
+.site-header .nav a{color:#fff;font-size:1.08rem;padding:12px 2px 10px;border-bottom:3px solid transparent}
+.site-header .nav a:hover,.site-header .nav a[aria-current=page]{color:#fff;border-color:#f5c85a}
 .site-header a:focus-visible,.site-header button:focus-visible,.footer a:focus-visible{outline-color:var(--white)}
-.site-header .menu-button{justify-self:start;color:#fff;border-color:#a8c7cc;min-height:44px;padding:8px 18px}
+.site-header .nav a:focus-visible,.site-header button:focus-visible{outline-offset:-2px}
+.site-header .menu-button{display:none;color:#fff;border:0;min-height:46px;padding:8px 18px}
 @media(max-width:760px){
-  .site-header .header-inner{gap:20px;padding-block:25px 18px}
-  .site-header .brand{gap:14px;align-items:flex-start}
-  .site-header .brand-mark{width:42px;height:42px;font-size:1.75rem;margin-top:4px}
-  .site-header .brand-title{font-size:clamp(1.8rem,7vw,2.65rem);line-height:1.13}
-  .site-header .brand-chinese{font-size:.88rem;margin-top:12px}
-  .site-header .brand-sub{font-size:.66rem;letter-spacing:.08em;line-height:1.5;margin-top:8px}
-  .site-header .nav{gap:10px 26px;padding-top:14px}
-  .site-header .nav a{min-height:44px;display:inline-flex;align-items:center}
+  .site-header .masthead{padding:10px 0 12px}
+  .site-header .brand-sub{letter-spacing:.14em;gap:.9em;margin-top:3px}
+  .js .site-header .menu-button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1rem}
+  .site-header .menu-button::before{content:"";width:16px;height:2px;background:currentColor;box-shadow:0 5px currentColor,0 -5px currentColor}
+  .site-header .menu-button[aria-expanded=true]::before{box-shadow:none}
+  .site-header .nav{gap:0 24px;padding:4px 0 8px}
+  .js .site-header .nav.is-open{border-top:1px solid var(--brand-rule)}
+  .site-header .nav a{min-height:44px;display:inline-flex;align-items:center;padding:7px 0 4px;font-size:1rem}
 }
 @media print{
-  .site-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .site-header .header-inner{padding:18px 22px;gap:0}
-  .site-header .brand-title{font-size:26pt}
-  .site-header .brand-mark{width:48px;height:48px;font-size:24pt}
-  .site-header .brand-chinese{font-size:11pt;margin-top:6px}
-  .site-header .brand-sub{font-size:8pt;margin-top:5px}
+  .site-header .brand{width:330px}
+  .site-header .brand-sub{font-size:8pt}
+  .site-header .menu-button,.site-header .nav,.js .site-header .nav.is-open,.js .site-header .menu-button{display:none}
 }
 
 /* Seminar registration */
